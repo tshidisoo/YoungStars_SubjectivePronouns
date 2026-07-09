@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subject Pronouns + To Be | DualSpeak Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#E4002B;
+    --red-dim:#ff5a72;
+    --black:#0E0E10;
+    --ink:#1A1A1D;
+    --cyan:#00C2D1;
+    --cyan-dim:#a8f0f4;
+    --paper:#FBFAF7;
+    --paper-2:#F1EFE9;
+    --line:#25242a;
+    --ok:#1FAE6B;
+    --warn:#E4002B;
+    --display:'Space Grotesk',sans-serif;
+    --body:'Inter',sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{font-family:var(--body);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--cyan-dim);}
+
+  /* ── HEADER ── */
+  header.top{background:var(--black);color:#fff;padding:28px 24px 0 24px;position:relative;overflow:hidden;}
+  header.top::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;background:var(--red);border-radius:50%;opacity:.15;}
+  .brandrow{display:flex;align-items:center;justify-content:space-between;max-width:1000px;margin:0 auto;position:relative;z-index:1;}
+  .brand{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:8px;}
+  .brand span.dot{width:8px;height:8px;background:var(--red);border-radius:50%;display:inline-block;}
+  .level-tag{font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.06em;color:var(--black);background:var(--cyan);padding:5px 12px;border-radius:999px;text-transform:uppercase;}
+  .titleblock{max-width:1000px;margin:20px auto 0 auto;position:relative;z-index:1;}
+  h1.lesson-title{font-family:var(--display);font-weight:700;font-size:clamp(28px,4.5vw,46px);line-height:1.05;margin:0 0 6px 0;}
+  h1.lesson-title .accent{color:var(--red-dim);}
+  .subtitle{font-size:15px;color:#c9c9cf;margin:0 0 22px 0;max-width:640px;}
+  .swbat{max-width:1000px;margin:0 auto;padding:18px 0 26px 0;position:relative;z-index:1;border-top:1px solid #2a2a30;}
+  .swbat-label{font-family:var(--display);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red-dim);margin-bottom:10px;font-weight:700;}
+  .swbat ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .swbat li{font-size:13.5px;line-height:1.4;color:#e8e8ea;padding-left:20px;position:relative;}
+  .swbat li::before{content:"✓";position:absolute;left:0;top:0;color:var(--cyan);font-weight:700;}
+
+  /* ── NAME BAR ── */
+  .name-bar{
+    background:#fff;
+    border-bottom:2px solid var(--cyan);
+    padding:12px 24px;
+    position:sticky;
+    top:0;
+    z-index:60;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+    box-shadow:0 2px 12px rgba(0,0,0,.07);
+  }
+  .name-bar label{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:13px;
+    color:var(--ink);
+    white-space:nowrap;
+  }
+  .name-bar input{
+    font-family:var(--body);
+    font-size:14px;
+    font-weight:600;
+    border:1.5px solid #d8d5c9;
+    border-radius:8px;
+    padding:7px 14px;
+    color:var(--ink);
+    background:var(--paper);
+    flex:1;
+    min-width:180px;
+    max-width:280px;
+  }
+  .name-bar input:focus{outline:none;border-color:var(--cyan);}
+  .name-bar .name-hint{
+    font-size:12px;
+    color:#8a8880;
+    font-weight:500;
+  }
+  .name-bar .name-ok{
+    font-size:12px;
+    color:var(--ok);
+    font-weight:700;
+    display:none;
+  }
+  .name-bar .name-ok.show{display:inline;}
+
+  /* ── TIMELINE NAV ── */
+  nav.timeline{max-width:1000px;margin:0 auto;display:flex;background:var(--paper-2);border-bottom:1px solid #e3e0d6;position:sticky;top:53px;z-index:50;}
+  nav.timeline button{font-family:var(--display);font-weight:600;border:none;background:transparent;cursor:pointer;padding:14px 6px 12px 6px;font-size:13px;color:#8a8880;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .15s ease,background .15s ease;}
+  nav.timeline button .mins{font-family:var(--body);font-weight:600;font-size:10.5px;letter-spacing:.05em;color:#a8a69c;text-transform:uppercase;}
+  nav.timeline button.active{color:var(--ink);background:var(--paper);}
+  nav.timeline button.active .mins{color:var(--red);}
+  nav.timeline button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;}
+  nav.timeline button.active::after{background:var(--red);}
+  nav.timeline button[data-stage="warmup"]{flex:1;}
+  nav.timeline button[data-stage="introduce"]{flex:2;}
+  nav.timeline button[data-stage="practice"]{flex:2;}
+  nav.timeline button[data-stage="wrapup"]{flex:1;}
+
+  /* ── MAIN ── */
+  main{max-width:1000px;margin:0 auto;padding:32px 24px 80px 24px;}
+  section.stage{display:none;animation:fadein .25s ease;}
+  section.stage.active{display:block;}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+  .stage-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap;}
+  .stage-num{font-family:var(--display);font-size:12px;font-weight:700;color:#fff;background:var(--red);padding:4px 10px;border-radius:6px;letter-spacing:.05em;}
+  .stage-head h2{font-family:var(--display);font-size:26px;margin:0;}
+  .stage-time{font-size:13px;color:#8a8880;font-weight:600;}
+  .stage-goal{color:#4a4950;font-size:14.5px;margin:0 0 26px 0;max-width:640px;line-height:1.5;}
+  .card{background:#fff;border:1px solid #e9e6dd;border-radius:16px;padding:24px;margin-bottom:20px;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+  .card h3{font-family:var(--display);font-size:16px;margin:0 0 12px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .card h3 .tag{font-size:10px;background:var(--cyan);color:var(--black);padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em;font-family:var(--body);font-weight:700;}
+
+  /* ── WARM UP ── */
+  .whois-stage{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:10px 0 6px 0;}
+  .whois-char{width:120px;background:var(--paper-2);border-radius:14px;padding:16px 10px 12px 10px;text-align:center;cursor:pointer;border:2px solid transparent;transition:transform .12s ease,border-color .12s ease,background .12s ease;user-select:none;}
+  .whois-char:hover{transform:translateY(-3px);}
+  .whois-char.revealed{border-color:var(--cyan);background:#fff;}
+  .whois-char .emoji{font-size:44px;line-height:1;margin-bottom:8px;}
+  .whois-char .bubble{font-family:var(--display);font-weight:700;font-size:15px;color:#c8c6bd;min-height:20px;}
+  .whois-char.revealed .bubble{color:var(--red);}
+  .whois-caption{text-align:center;font-size:13px;color:#8a8880;margin-top:14px;}
+  .teacher-script{background:var(--black);color:#fff;border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.6;margin-bottom:20px;}
+  .teacher-script .say{color:var(--cyan);font-weight:700;font-family:var(--display);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:6px;}
+  .teacher-script em{color:var(--red-dim);font-style:normal;font-weight:700;}
+
+  /* ── INTRODUCE ── */
+  .chart-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px;}
+  .chart-row{background:var(--paper-2);border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;border:2px solid transparent;position:relative;transition:all .15s ease;}
+  .chart-row.flipped{background:#fff;border-color:var(--cyan);}
+  .chart-row .pron{font-family:var(--display);font-weight:700;font-size:18px;}
+  .chart-row .verb{margin-top:8px;font-family:var(--display);font-weight:700;font-size:20px;color:var(--red);opacity:0;transform:scale(.7);transition:all .2s ease;}
+  .chart-row.flipped .verb{opacity:1;transform:scale(1);}
+  .chart-row.pulse{animation:pulse .6s ease;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(228,0,43,.35);}70%{box-shadow:0 0 0 14px rgba(228,0,43,0);}100%{box-shadow:0 0 0 0 rgba(228,0,43,0);}}
+  .chant-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .btn{font-family:var(--display);font-weight:600;font-size:14px;border:none;border-radius:10px;padding:11px 20px;cursor:pointer;background:var(--red);color:#fff;transition:transform .1s ease,background .15s ease;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn:active{transform:translateY(0);}
+  .btn.secondary{background:var(--black);}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid #d8d5c9;}
+  .btn.ok-btn{background:var(--ok);}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+  .chant-count{font-family:var(--display);font-weight:700;font-size:13px;color:#8a8880;}
+  .chant-count b{color:var(--red);}
+
+  /* ── PRACTICE TABS ── */
+  .practice-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+  .practice-tabs button{font-family:var(--display);font-weight:600;font-size:13px;border:1.5px solid #e3e0d6;background:#fff;color:#6f6d64;padding:9px 16px;border-radius:999px;cursor:pointer;transition:all .12s ease;}
+  .practice-tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .practice-panel{display:none;}
+  .practice-panel.active{display:block;}
+
+  /* ── FLASHCARDS ── */
+  .flash-area{display:flex;flex-direction:column;align-items:center;padding:10px 0 4px 0;}
+  .flashcard{width:220px;height:150px;background:var(--black);border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:44px;color:#fff;cursor:pointer;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .15s ease;}
+  .flashcard:active{transform:scale(.97);}
+  .flashcard .front{color:var(--cyan);}
+  .flashcard .back{color:var(--red-dim);display:none;font-size:38px;}
+  .flashcard.flipped .front{display:none;}
+  .flashcard.flipped .back{display:block;}
+  .flash-hint{font-size:12.5px;color:#8a8880;margin-top:14px;}
+  .flash-nav{display:flex;gap:12px;margin-top:18px;}
+  .score-pill{font-family:var(--display);font-weight:700;font-size:13px;background:var(--paper-2);padding:6px 14px;border-radius:999px;color:var(--ink);margin-top:16px;}
+  .score-pill b{color:var(--ok);}
+
+  /* ── WHACK A MOLE ── */
+  .mole-game{text-align:center;}
+  .mole-prompt{font-family:var(--display);font-weight:700;font-size:15px;margin-bottom:16px;color:#4a4950;}
+  .mole-prompt .pron-big{font-size:34px;color:var(--red);display:block;margin-top:4px;}
+  .mole-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:420px;margin:0 auto 18px auto;}
+  .mole-hole{aspect-ratio:1;background:var(--paper-2);border-radius:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;border:2px solid transparent;}
+  .mole{font-family:var(--display);font-weight:700;font-size:22px;color:#fff;background:var(--black);width:80%;height:80%;border-radius:12px;display:flex;align-items:center;justify-content:center;transform:translateY(110%);transition:transform .28s cubic-bezier(.34,1.56,.64,1);}
+  .mole-hole.up .mole{transform:translateY(0);}
+  .mole-hole.correct .mole{background:var(--ok);}
+  .mole-hole.wrong .mole{background:var(--red);}
+  .mole-stats{display:flex;justify-content:center;gap:24px;font-family:var(--display);font-weight:700;font-size:14px;}
+  .mole-stats .val{font-size:20px;display:block;}
+  .mole-stats .hit .val{color:var(--ok);}
+  .mole-stats .miss .val{color:var(--red);}
+  .mole-stats .time .val{color:var(--ink);}
+
+  /* ── SENTENCES ── */
+  .sentence-card{background:var(--paper-2);border-radius:14px;padding:20px;margin-bottom:14px;}
+  .sentence-text{font-size:17px;font-weight:500;margin-bottom:14px;line-height:1.6;}
+  .sentence-text .subj{color:var(--red);font-weight:700;}
+  .sentence-text .blank{display:inline-block;min-width:52px;border-bottom:2.5px dashed #c8c6bd;text-align:center;font-weight:700;color:var(--ink);}
+  .opt-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .opt-btn{font-family:var(--display);font-weight:700;font-size:15px;padding:9px 20px;border-radius:10px;border:1.5px solid #d8d5c9;background:#fff;cursor:pointer;transition:all .12s ease;}
+  .opt-btn:hover{border-color:var(--cyan);}
+  .opt-btn.correct{background:var(--ok);color:#fff;border-color:var(--ok);}
+  .opt-btn.wrong{background:var(--red);color:#fff;border-color:var(--red);}
+  .sentence-nav{display:flex;gap:12px;align-items:center;margin-top:8px;}
+  .sentence-progress{font-size:12.5px;color:#8a8880;font-weight:600;}
+
+  /* ── WRAP UP ── */
+  .quickfire{text-align:center;padding:10px 0;}
+  .qf-subject{font-family:var(--display);font-weight:700;font-size:52px;margin:14px 0 22px 0;color:var(--ink);min-height:64px;}
+  .qf-options{display:flex;justify-content:center;gap:14px;margin-bottom:22px;flex-wrap:wrap;}
+  .qf-btn{font-family:var(--display);font-weight:700;font-size:22px;padding:16px 34px;border-radius:14px;border:none;background:var(--black);color:#fff;cursor:pointer;transition:transform .1s ease;}
+  .qf-btn:hover{transform:translateY(-2px);}
+  .qf-btn.correct{background:var(--ok);}
+  .qf-btn.wrong{background:var(--red);}
+  .qf-panel{display:flex;justify-content:center;gap:30px;font-family:var(--display);font-weight:700;}
+  .qf-panel .n{font-size:26px;display:block;}
+  .qf-panel .streak .n{color:var(--red);}
+  .qf-panel .correct-ct .n{color:var(--ok);}
+  .qf-msg{font-size:14px;color:#8a8880;margin-top:14px;min-height:20px;font-weight:600;}
+
+  /* ── FORMSPREE SUBMIT PANEL ── */
+  .submit-panel{
+    background:#fff;
+    border:2px solid var(--cyan);
+    border-radius:16px;
+    padding:22px 24px;
+    margin-top:24px;
+  }
+  .submit-panel h3{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:16px;
+    margin:0 0 6px 0;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .submit-panel p{
+    font-size:13.5px;
+    color:#4a4950;
+    margin:0 0 16px 0;
+    line-height:1.5;
+  }
+  .submit-panel .score-preview{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+  .score-chip{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:13px;
+    background:var(--paper-2);
+    border-radius:999px;
+    padding:6px 14px;
+    color:var(--ink);
+  }
+  .score-chip .val{color:var(--ok);}
+  .score-chip .val.red{color:var(--red);}
+  .submit-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .submit-status{
+    font-size:13px;
+    font-weight:700;
+    display:none;
+  }
+  .submit-status.show{display:inline;}
+  .submit-status.ok{color:var(--ok);}
+  .submit-status.err{color:var(--red);}
+
+  /* ── PREV/NEXT ── */
+  .prevnext{display:flex;justify-content:space-between;margin-top:34px;padding-top:20px;border-top:1px solid #e9e6dd;}
+  .prevnext button{font-family:var(--display);font-weight:600;font-size:13.5px;background:transparent;border:none;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:6px;}
+  .prevnext button:disabled{opacity:.3;cursor:not-allowed;}
+  .prevnext button:hover:not(:disabled){color:var(--red);}
+
+  @media(max-width:640px){
+    .swbat ul{grid-template-columns:1fr;}
+    nav.timeline button{font-size:11.5px;padding:12px 4px 10px 4px;}
+    .mole-grid{max-width:320px;}
+    nav.timeline{top:57px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brandrow">
+    <div class="brand"><span class="dot"></span>DualSpeak Academy</div>
+    <div class="level-tag">Pre‑A1 · Young Learners</div>
+  </div>
+  <div class="titleblock">
+    <h1 class="lesson-title">Subject Pronouns <span class="accent">+ to be</span></h1>
+    <p class="subtitle">One lesson, one job: instant recall. Pronoun in, verb out — I/you/he/she/it/we/they matched cold to am/is/are.</p>
+  </div>
+  <div class="swbat">
+    <div class="swbat-label">SWBAT — Students Will Be Able To</div>
+    <ul>
+      <li>Recall all subject pronouns: I, you, he, she, it, we, they</li>
+      <li>Match each pronoun to the correct form of the verb to be</li>
+      <li>Respond instantly with the correct verb when given a pronoun</li>
+    </ul>
+  </div>
+</header>
+
+<!-- ── STICKY NAME BAR ── -->
+<div class="name-bar">
+  <label for="studentName">👤 Student name:</label>
+  <input type="text" id="studentName" placeholder="Type your name…" autocomplete="name" oninput="onNameInput()">
+  <span class="name-hint" id="nameHint">Enter your name so your teacher gets your results!</span>
+  <span class="name-ok" id="nameOk">✓ Name saved</span>
+</div>
+
+<nav class="timeline">
+  <button data-stage="warmup" class="active"><span>Warm Up</span><span class="mins">10 min</span></button>
+  <button data-stage="introduce"><span>Introduce</span><span class="mins">20 min</span></button>
+  <button data-stage="practice"><span>Practice</span><span class="mins">20 min</span></button>
+  <button data-stage="wrapup"><span>Wrap Up</span><span class="mins">10 min</span></button>
+</nav>
+
+<main>
+
+  <!-- ═══════════ WARM UP ═══════════ -->
+  <section class="stage active" id="stage-warmup">
+    <div class="stage-head">
+      <span class="stage-num">1</span>
+      <h2>Warm Up</h2>
+      <span class="stage-time">10 minutes</span>
+    </div>
+    <p class="stage-goal">Wake up the pronouns kids already half-know from everyday pointing. No writing, no chart yet — just fast recognition.</p>
+    <div class="teacher-script">
+      <span class="say">Say this</span>
+      Point at a student: <em>"Who is this?"</em> Wait for the class to shout back the pronoun. Point at yourself, a boy, a girl, two students, an object — keep it fast and physical.
+    </div>
+    <div class="card">
+      <h3>Who is this? <span class="tag">tap to reveal</span></h3>
+      <div class="whois-stage" id="whoisStage"></div>
+      <p class="whois-caption">Tap a character. Class shouts the pronoun out loud before it's revealed — the tap just confirms.</p>
+    </div>
+    <div class="prevnext">
+      <button disabled>← Previous</button>
+      <button onclick="goStage('introduce')">Next: Introduce →</button>
+    </div>
+  </section>
+
+  <!-- ═══════════ INTRODUCE ═══════════ -->
+  <section class="stage" id="stage-introduce">
+    <div class="stage-head">
+      <span class="stage-num">2</span>
+      <h2>Introduce</h2>
+      <span class="stage-time">20 minutes</span>
+    </div>
+    <p class="stage-goal">Build the chart together, out loud, one row at a time. Then chant it as a class three times before moving on.</p>
+    <div class="card">
+      <h3>Build the chart <span class="tag">tap each row</span></h3>
+      <div class="chart-wrap" id="chartWrap"></div>
+      <p class="whois-caption">Tap a row with the class watching. Say the pronoun, wait for a guess, then reveal the verb together.</p>
+    </div>
+    <div class="card">
+      <h3>Clap &amp; chant <span class="tag">×3</span></h3>
+      <p style="font-size:13.5px;color:#4a4950;margin:-4px 0 16px 0;">Clap once on the pronoun, clap once on the verb: <b>"I — clap — am — clap."</b> Run it three full times.</p>
+      <div class="chant-controls">
+        <button class="btn" id="chantBtn" onclick="startChant()">Start Chant</button>
+        <button class="btn ghost" onclick="resetChant()">Reset</button>
+        <span class="chant-count">Round <b id="chantRound">0</b> / 3</span>
+      </div>
+    </div>
+    <div class="prevnext">
+      <button onclick="goStage('warmup')">← Previous</button>
+      <button onclick="goStage('practice')">Next: Practice →</button>
+    </div>
+  </section>
+
+  <!-- ═══════════ PRACTICE ═══════════ -->
+  <section class="stage" id="stage-practice">
+    <div class="stage-head">
+      <span class="stage-num">3</span>
+      <h2>Practice</h2>
+      <span class="stage-time">20 minutes</span>
+    </div>
+    <p class="stage-goal">Three games, same skill: pronoun → verb, faster each round. Rotate through all three if time allows.</p>
+
+    <div class="practice-tabs">
+      <button class="active" onclick="switchPractice('flash',this)">🎴 Flashcards</button>
+      <button onclick="switchPractice('mole',this)">🔨 Whack-a-Mole</button>
+      <button onclick="switchPractice('sent',this)">✏️ Choose the Verb</button>
+    </div>
+
+    <!-- Flashcards -->
+    <div class="practice-panel active" id="panel-flash">
+      <div class="card">
+        <h3>See the pronoun, say the verb</h3>
+        <div class="flash-area">
+          <div class="flashcard" id="flashcard" onclick="flipFlash()">
+            <span class="front" id="flashFront">I</span>
+            <span class="back" id="flashBack">am</span>
+          </div>
+          <p class="flash-hint">Tap the card to flip. Class says the verb out loud before it flips.</p>
+          <div class="flash-nav">
+            <button class="btn secondary" onclick="prevFlash()">← Back</button>
+            <button class="btn" onclick="nextFlash()">Next Card →</button>
+          </div>
+          <div class="score-pill">Card <b id="flashIndex">1</b> of <span id="flashTotal">7</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Whack a mole -->
+    <div class="practice-panel" id="panel-mole">
+      <div class="card mole-game">
+        <h3 style="justify-content:center;">Whack the correct verb!</h3>
+        <div class="mole-prompt">The pronoun is...<span class="pron-big" id="molePron">She</span></div>
+        <div class="mole-grid" id="moleGrid"></div>
+        <div class="mole-stats">
+          <div class="hit"><span class="val" id="moleHits">0</span>Hits ✅</div>
+          <div class="miss"><span class="val" id="moleMiss">0</span>Misses ❌</div>
+          <div class="time"><span class="val" id="moleStreak">0</span>Streak 🔥</div>
+        </div>
+        <div style="margin-top:16px;">
+          <button class="btn ghost" onclick="newMoleRound()">New Pronoun</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sentences -->
+    <div class="practice-panel" id="panel-sent">
+      <div class="card">
+        <h3>Choose am, is, or are</h3>
+        <div id="sentenceHost"></div>
+        <div class="sentence-nav">
+          <button class="btn secondary" onclick="prevSentence()">← Back</button>
+          <button class="btn" onclick="nextSentence()">Next →</button>
+          <span class="sentence-progress" id="sentProgress">1 / 8</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PRACTICE SUBMIT PANEL ── -->
+    <div class="submit-panel" id="practiceSubmit">
+      <h3>📩 Send results to your teacher</h3>
+      <p>When you've finished the practice exercises, click the button below. Your teacher will receive your scores by email!</p>
+      <div class="score-preview" id="practiceScorePreview"></div>
+      <div class="submit-row">
+        <button class="btn ok-btn" onclick="submitResults('practice')" id="practiceSubmitBtn">Send to teacher 🚀</button>
+        <span class="submit-status" id="practiceSubmitStatus"></span>
+      </div>
+    </div>
+
+    <div class="prevnext">
+      <button onclick="goStage('introduce')">← Previous</button>
+      <button onclick="goStage('wrapup')">Next: Wrap Up →</button>
+    </div>
+  </section>
+
+  <!-- ═══════════ WRAP UP ═══════════ -->
+  <section class="stage" id="stage-wrapup">
+    <div class="stage-head">
+      <span class="stage-num">4</span>
+      <h2>Wrap Up</h2>
+      <span class="stage-time">10 minutes</span>
+    </div>
+    <p class="stage-goal">Cold-call speed round. Teacher says the subject, students shout the verb before the card even needs tapping.</p>
+    <div class="teacher-script">
+      <span class="say">Say this</span>
+      Call out a subject fast: <em>"She..."</em> → class shouts <em>"IS!"</em> · <em>"We..."</em> → <em>"ARE!"</em> Use the widget below as your own answer key and scoreboard while the class shouts live.
+    </div>
+    <div class="card">
+      <h3>Quick-fire round <span class="tag">tap the right verb</span></h3>
+      <div class="quickfire">
+        <div class="qf-subject" id="qfSubject">She...</div>
+        <div class="qf-options" id="qfOptions"></div>
+        <div class="qf-panel">
+          <div class="correct-ct"><span class="n" id="qfCorrect">0</span>Correct</div>
+          <div class="streak"><span class="n" id="qfStreak">0</span>Best Streak</div>
+        </div>
+        <p class="qf-msg" id="qfMsg">Tap the verb that matches the subject above.</p>
+      </div>
+    </div>
+
+    <!-- ── WRAPUP SUBMIT PANEL ── -->
+    <div class="submit-panel" id="wrapupSubmit">
+      <h3>🏆 Lesson complete — send everything to your teacher!</h3>
+      <p>This sends your full lesson results: sentences score, whack-a-mole score, and quick-fire score — all in one email.</p>
+      <div class="score-preview" id="wrapupScorePreview"></div>
+      <div class="submit-row">
+        <button class="btn ok-btn" onclick="submitResults('wrapup')" id="wrapupSubmitBtn">Send final results 🎉</button>
+        <span class="submit-status" id="wrapupSubmitStatus"></span>
+      </div>
+    </div>
+
+    <div class="prevnext">
+      <button onclick="goStage('practice')">← Previous</button>
+      <button disabled>Lesson complete ✓</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   CONFIG
+   ═══════════════════════════════════════════════════ */
+const FORMSPREE = "https://formspree.io/f/mnjkblle";
+
+/* ═══════════════════════════════════════════════════
+   SHARED DATA
+   ═══════════════════════════════════════════════════ */
+const PAIRS = [
+  {p:"I",    v:"am",  emoji:"🙋"},
+  {p:"You",  v:"are", emoji:"🧑"},
+  {p:"He",   v:"is",  emoji:"👦"},
+  {p:"She",  v:"is",  emoji:"👧"},
+  {p:"It",   v:"is",  emoji:"📦"},
+  {p:"We",   v:"are", emoji:"🧑‍🤝‍🧑"},
+  {p:"They", v:"are", emoji:"👨‍👩‍👧‍👦"}
+];
+
+const SENTENCES = [
+  {before:"I",    after:"a student.",       answer:"am"},
+  {before:"She",  after:"my sister.",        answer:"is"},
+  {before:"They", after:"at school.",        answer:"are"},
+  {before:"It",   after:"a small dog.",      answer:"is"},
+  {before:"We",   after:"very happy.",       answer:"are"},
+  {before:"You",  after:"my best friend.",   answer:"are"},
+  {before:"He",   after:"seven years old.",  answer:"is"},
+  {before:"I",    after:"ready to play.",    answer:"am"}
+];
+
+/* ═══════════════════════════════════════════════════
+   SCORE TRACKING
+   ═══════════════════════════════════════════════════ */
+const scores = {
+  sentences: {
+    answers: Array(SENTENCES.length).fill(null), // null | 'correct' | 'wrong'
+    get correct(){ return this.answers.filter(a=>a==='correct').length; },
+    get wrong(){   return this.answers.filter(a=>a==='wrong').length; },
+    get answered(){ return this.answers.filter(a=>a!==null).length; }
+  },
+  mole:      { hits:0, misses:0, streak:0 },
+  quickfire: { correct:0, best:0 }
+};
+
+/* ═══════════════════════════════════════════════════
+   NAME INPUT
+   ═══════════════════════════════════════════════════ */
+function onNameInput(){
+  const v = document.getElementById('studentName').value.trim();
+  const hint = document.getElementById('nameHint');
+  const ok   = document.getElementById('nameOk');
+  if(v.length > 1){
+    hint.style.display = 'none';
+    ok.classList.add('show');
+  } else {
+    hint.style.display = '';
+    ok.classList.remove('show');
+  }
+}
+
+function getStudentName(){
+  return document.getElementById('studentName').value.trim() || 'Unknown Student';
+}
+
+/* ═══════════════════════════════════════════════════
+   STAGE NAV
+   ═══════════════════════════════════════════════════ */
+function goStage(name){
+  document.querySelectorAll('section.stage').forEach(s=>s.classList.remove('active'));
+  document.getElementById('stage-'+name).classList.add('active');
+  document.querySelectorAll('nav.timeline button').forEach(b=>b.classList.remove('active'));
+  document.querySelector('nav.timeline button[data-stage="'+name+'"]').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name === 'practice') refreshPracticePreview();
+  if(name === 'wrapup')   refreshWrapupPreview();
+}
+document.querySelectorAll('nav.timeline button').forEach(b=>{
+  b.addEventListener('click',()=>goStage(b.dataset.stage));
+});
+
+/* ═══════════════════════════════════════════════════
+   WARM UP: who is this
+   ═══════════════════════════════════════════════════ */
+const whoisStage = document.getElementById('whoisStage');
+PAIRS.forEach(item=>{
+  const div = document.createElement('div');
+  div.className = 'whois-char';
+  div.innerHTML = `<div class="emoji">${item.emoji}</div><div class="bubble">?</div>`;
+  div.addEventListener('click',()=>{
+    div.classList.add('revealed');
+    div.querySelector('.bubble').textContent = item.p;
+  });
+  whoisStage.appendChild(div);
+});
+
+/* ═══════════════════════════════════════════════════
+   INTRODUCE: chart
+   ═══════════════════════════════════════════════════ */
+const chartWrap = document.getElementById('chartWrap');
+PAIRS.forEach(item=>{
+  const row = document.createElement('div');
+  row.className = 'chart-row';
+  row.innerHTML = `<div class="pron">${item.p}</div><div class="verb">${item.v}</div>`;
+  row.addEventListener('click',()=>{
+    row.classList.toggle('flipped');
+    if(row.classList.contains('flipped')){
+      row.classList.add('pulse');
+      setTimeout(()=>row.classList.remove('pulse'),650);
+    }
+  });
+  chartWrap.appendChild(row);
+});
+
+let chantRound = 0, chantTimer = null;
+function startChant(){
+  const btn = document.getElementById('chantBtn');
+  btn.disabled = true;
+  chantRound = 0;
+  document.getElementById('chantRound').textContent = 0;
+  const rows = document.querySelectorAll('.chart-row');
+  rows.forEach(r=>r.classList.add('flipped'));
+  let i = 0;
+  const totalSteps = rows.length * 3;
+  chantTimer = setInterval(()=>{
+    rows.forEach(r=>r.classList.remove('pulse'));
+    const rowIndex = i % rows.length;
+    rows[rowIndex].classList.add('pulse');
+    if(rowIndex === rows.length-1){
+      chantRound++;
+      document.getElementById('chantRound').textContent = Math.min(chantRound,3);
+    }
+    i++;
+    if(i >= totalSteps){ clearInterval(chantTimer); btn.disabled = false; }
+  },550);
+}
+function resetChant(){
+  clearInterval(chantTimer);
+  chantRound = 0;
+  document.getElementById('chantRound').textContent = 0;
+  document.querySelectorAll('.chart-row').forEach(r=>r.classList.remove('pulse'));
+  document.getElementById('chantBtn').disabled = false;
+}
+
+/* ═══════════════════════════════════════════════════
+   PRACTICE: tabs
+   ═══════════════════════════════════════════════════ */
+function switchPractice(name, btn){
+  document.querySelectorAll('.practice-tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.practice-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+}
+
+/* ── Flashcards ── */
+let flashIdx = 0;
+document.getElementById('flashTotal').textContent = PAIRS.length;
+function renderFlash(){
+  document.getElementById('flashFront').textContent  = PAIRS[flashIdx].p;
+  document.getElementById('flashBack').textContent   = PAIRS[flashIdx].v;
+  document.getElementById('flashIndex').textContent  = flashIdx+1;
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+function flipFlash(){ document.getElementById('flashcard').classList.toggle('flipped'); }
+function nextFlash(){ flashIdx=(flashIdx+1)%PAIRS.length; renderFlash(); }
+function prevFlash(){ flashIdx=(flashIdx-1+PAIRS.length)%PAIRS.length; renderFlash(); }
+renderFlash();
+
+/* ── Whack-a-mole ── */
+const moleGrid = document.getElementById('moleGrid');
+let moleCurrent = null;
+function buildMoleHoles(){
+  moleGrid.innerHTML='';
+  for(let i=0;i<3;i++){
+    const hole = document.createElement('div');
+    hole.className = 'mole-hole';
+    hole.innerHTML = `<div class="mole"></div>`;
+    moleGrid.appendChild(hole);
+  }
+}
+buildMoleHoles();
+
+function newMoleRound(){
+  const item = PAIRS[Math.floor(Math.random()*PAIRS.length)];
+  moleCurrent = item;
+  document.getElementById('molePron').textContent = item.p;
+  const verbs = ["am","is","are"].sort(()=>Math.random()-.5);
+  const holes = document.querySelectorAll('.mole-hole');
+  holes.forEach((h,i)=>{
+    h.classList.remove('up','correct','wrong');
+    h.querySelector('.mole').textContent = verbs[i];
+    h.onclick = ()=>handleMoleClick(h, verbs[i], item.v);
+  });
+  requestAnimationFrame(()=>{ holes.forEach(h=>h.classList.add('up')); });
+}
+function handleMoleClick(hole, chosen, correct){
+  if(hole.classList.contains('correct')||hole.classList.contains('wrong')) return;
+  if(chosen===correct){
+    hole.classList.add('correct');
+    scores.mole.hits++;
+    scores.mole.streak++;
+    document.getElementById('moleHits').textContent   = scores.mole.hits;
+    document.getElementById('moleStreak').textContent = scores.mole.streak;
+    setTimeout(newMoleRound,500);
+  } else {
+    hole.classList.add('wrong');
+    scores.mole.misses++;
+    scores.mole.streak = 0;
+    document.getElementById('moleMiss').textContent   = scores.mole.misses;
+    document.getElementById('moleStreak').textContent = scores.mole.streak;
+  }
+  refreshPracticePreview();
+}
+newMoleRound();
+
+/* ── Sentences ── */
+let sentIdx = 0;
+const sentenceHost = document.getElementById('sentenceHost');
+function renderSentence(){
+  const s = SENTENCES[sentIdx];
+  const prevAnswer = scores.sentences.answers[sentIdx];
+  sentenceHost.innerHTML = `
+    <div class="sentence-card">
+      <div class="sentence-text">
+        <span class="subj">${s.before}</span>
+        <span class="blank">____</span>
+        ${s.after}
+      </div>
+      <div class="opt-row" id="sentOpts">
+        <button class="opt-btn" data-v="am">am</button>
+        <button class="opt-btn" data-v="is">is</button>
+        <button class="opt-btn" data-v="are">are</button>
+      </div>
+    </div>`;
+  document.getElementById('sentProgress').textContent = (sentIdx+1)+' / '+SENTENCES.length;
+
+  // If already answered, show state
+  if(prevAnswer){
+    const opts = document.querySelectorAll('#sentOpts .opt-btn');
+    opts.forEach(o=>{ o.disabled=true; });
+    opts.forEach(o=>{
+      if(o.dataset.v === s.answer) o.classList.add('correct');
+      else if(prevAnswer==='wrong' && o.dataset.v !== s.answer && /* was chosen */ false) o.classList.add('wrong');
+    });
+  }
+
+  document.querySelectorAll('#sentOpts .opt-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(btn.disabled) return;
+      const opts = document.querySelectorAll('#sentOpts .opt-btn');
+      opts.forEach(o=>o.disabled=true);
+      if(btn.dataset.v===s.answer){
+        btn.classList.add('correct');
+        scores.sentences.answers[sentIdx] = 'correct';
+      } else {
+        btn.classList.add('wrong');
+        scores.sentences.answers[sentIdx] = 'wrong';
+        opts.forEach(o=>{ if(o.dataset.v===s.answer) o.classList.add('correct'); });
+      }
+      refreshPracticePreview();
+    });
+  });
+}
+function nextSentence(){ sentIdx=(sentIdx+1)%SENTENCES.length; renderSentence(); }
+function prevSentence(){ sentIdx=(sentIdx-1+SENTENCES.length)%SENTENCES.length; renderSentence(); }
+renderSentence();
+
+/* ═══════════════════════════════════════════════════
+   SCORE PREVIEW CHIPS
+   ═══════════════════════════════════════════════════ */
+function chipsHTML(){
+  const s = scores.sentences;
+  const m = scores.mole;
+  const q = scores.quickfire;
+  return `
+    <div class="score-chip">✏️ Sentences: <span class="val">${s.correct}/${SENTENCES.length}</span> correct</div>
+    <div class="score-chip">🔨 Whack-a-Mole: <span class="val">${m.hits}</span> hits · <span class="val red">${m.misses}</span> misses</div>
+    <div class="score-chip">⚡ Quick-fire: <span class="val">${q.correct}</span> correct · best streak <span class="val">${q.best}</span></div>
+  `;
+}
+function refreshPracticePreview(){
+  document.getElementById('practiceScorePreview').innerHTML = chipsHTML();
+}
+function refreshWrapupPreview(){
+  document.getElementById('wrapupScorePreview').innerHTML = chipsHTML();
+}
+
+/* ═══════════════════════════════════════════════════
+   WRAP UP: quick-fire
+   ═══════════════════════════════════════════════════ */
+let qfCurrent = null;
+const qfSubjectEl = document.getElementById('qfSubject');
+const qfOptionsEl = document.getElementById('qfOptions');
+const qfMsgEl     = document.getElementById('qfMsg');
+
+function newQfRound(){
+  qfCurrent = PAIRS[Math.floor(Math.random()*PAIRS.length)];
+  qfSubjectEl.textContent = qfCurrent.p+'...';
+  const verbs = ["am","is","are"].sort(()=>Math.random()-.5);
+  qfOptionsEl.innerHTML='';
+  verbs.forEach(v=>{
+    const btn = document.createElement('button');
+    btn.className = 'qf-btn';
+    btn.textContent = v.toUpperCase()+'!';
+    btn.addEventListener('click',()=>handleQf(btn,v));
+    qfOptionsEl.appendChild(btn);
+  });
+  qfMsgEl.textContent = "Tap the verb that matches the subject above.";
+}
+function handleQf(btn, chosen){
+  const btns = document.querySelectorAll('.qf-btn');
+  if(btns[0].disabled) return;
+  btns.forEach(b=>b.disabled=true);
+  if(chosen===qfCurrent.v){
+    btn.classList.add('correct');
+    scores.quickfire.correct++;
+    scores.quickfire.best = Math.max(scores.quickfire.best, ++scores.quickfire._streak || (scores.quickfire._streak=1));
+    qfMsgEl.textContent="Nice! Next one coming up...";
+  } else {
+    btn.classList.add('wrong');
+    btns.forEach(b=>{ if(b.textContent.toLowerCase()===qfCurrent.v+'!') b.classList.add('correct'); });
+    scores.quickfire._streak = 0;
+    qfMsgEl.textContent="Close — the answer was "+qfCurrent.v.toUpperCase()+". Try the next one!";
+  }
+  document.getElementById('qfCorrect').textContent = scores.quickfire.correct;
+  document.getElementById('qfStreak').textContent  = scores.quickfire.best;
+  refreshWrapupPreview();
+  setTimeout(newQfRound, 900);
+}
+// fix streak tracking
+scores.quickfire._streak = 0;
+const _origHandleQf = handleQf;
+newQfRound();
+
+/* ═══════════════════════════════════════════════════
+   FORMSPREE SUBMIT
+   ═══════════════════════════════════════════════════ */
+async function submitResults(source){
+  const name = getStudentName();
+  if(name === 'Unknown Student'){
+    alert("Please type your name in the field at the top first! 👆");
+    document.getElementById('studentName').focus();
+    return;
+  }
+
+  const btnId    = source+'SubmitBtn';
+  const statusId = source+'SubmitStatus';
+  const btn      = document.getElementById(btnId);
+  const statusEl = document.getElementById(statusId);
+
+  // Build sentence detail
+  const sentDetail = SENTENCES.map((s, i)=>{
+    const result = scores.sentences.answers[i];
+    return `Q${i+1}: "${s.before} ____ ${s.after}" → answer: ${s.answer} | student: ${result === 'correct' ? '✅ correct' : result === 'wrong' ? '❌ wrong' : '— not answered'}`;
+  }).join('\n');
+
+  const s = scores.sentences;
+  const m = scores.mole;
+  const q = scores.quickfire;
+  const pct = Math.round((s.correct / SENTENCES.length) * 100);
+
+  const breakdown = [
+    `Student: ${name}`,
+    `Lesson: Subject Pronouns + To Be`,
+    `Submitted: ${new Date().toLocaleString()}`,
+    ``,
+    `━━━ SENTENCES (Choose am/is/are) ━━━`,
+    `Score: ${s.correct} / ${SENTENCES.length}  (${pct}%)`,
+    `Answered: ${s.answered} / ${SENTENCES.length}`,
+    ``,
+    sentDetail,
+    ``,
+    `━━━ WHACK-A-MOLE ━━━`,
+    `Hits: ${m.hits}`,
+    `Misses: ${m.misses}`,
+    `Best streak: ${m.streak}`,
+    ``,
+    `━━━ QUICK-FIRE WRAP-UP ━━━`,
+    `Correct: ${q.correct}`,
+    `Best streak: ${q.best}`,
+  ].join('\n');
+
+  btn.disabled = true;
+  btn.textContent = "Sending… 📨";
+  statusEl.className = 'submit-status show';
+  statusEl.textContent = "Sending…";
+
+  try {
+    const res = await fetch(FORMSPREE, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        studentName:     name,
+        sentencesScore:  `${s.correct} / ${SENTENCES.length} (${pct}%)`,
+        moleHits:        m.hits,
+        moleMisses:      m.misses,
+        moleStreak:      m.streak,
+        quickfireCorrect:q.correct,
+        quickfireBest:   q.best,
+        lesson:          'Subject Pronouns + To Be',
+        fullBreakdown:   breakdown,
+        _subject:        `📚 ${name} — Subject Pronouns: ${s.correct}/${SENTENCES.length} sentences (${pct}%)`
+      })
+    });
+    if(res.ok){
+      statusEl.textContent = `✓ Sent! Your teacher has your results.`;
+      statusEl.className = 'submit-status show ok';
+      btn.textContent = "Submitted ✓";
+    } else { throw new Error('fail'); }
+  } catch {
+    statusEl.textContent = "❌ Something went wrong. Check your internet and try again.";
+    statusEl.className = 'submit-status show err';
+    btn.disabled = false;
+    btn.textContent = source === 'practice' ? "Send to teacher 🚀" : "Send final results 🎉";
+  }
+}
+</script>
+</body>
+</html>
